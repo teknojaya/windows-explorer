@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+coverage
+
+wx-backend/node_modules
+wx-frontend/node_modules
+
+wx-backend/dist
+wx-frontend/dist
