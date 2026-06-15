@@ -1,6 +1,6 @@
 # Windows Explorer
 
-A Windows Explorer-like web application built using Vue 3, Express, Prisma, and PostgreSQL.
+A Windows Explorer-like web application built with Vue 3, Express, Prisma, and PostgreSQL.
 
 ## Features
 
@@ -9,8 +9,8 @@ A Windows Explorer-like web application built using Vue 3, Express, Prisma, and 
 * Expand / Collapse folders
 * Folder search
 * Direct subfolder display
+* File display in the right panel
 * REST API
-* Folder selection highlight
 
 ## Tech Stack
 
@@ -29,21 +29,13 @@ A Windows Explorer-like web application built using Vue 3, Express, Prisma, and 
 
 ## Architecture
 
-The backend follows a layered architecture:
-
 * Controller Layer
 * Service Layer
 * Repository Layer
 
-This separation improves maintainability, scalability, and testability.
-
 ## Folder Structure Model
 
-Folders are stored using a self-referencing relationship:
-
-* id
-* name
-* parent_id
+Folders are stored using a self-referencing relationship using `parent_id`.
 
 Example:
 
@@ -55,7 +47,7 @@ Documents
 
 Downloads
 
-This approach supports unlimited nesting levels.
+This structure supports unlimited nesting levels.
 
 ## API Endpoints
 
@@ -66,6 +58,46 @@ GET `/api/v1/folders`
 ### Get Folder Tree
 
 GET `/api/v1/folders/tree`
+
+### Get Files by Folder
+
+GET `/api/v1/folders/:id/files`
+
+## Testing
+
+### Unit Tests
+
+* Tree building algorithm
+* Multiple root folders
+* Empty dataset handling
+* Deep nesting support
+
+### Integration Tests
+
+* GET /api/v1/folders
+* GET /api/v1/folders/tree
+* GET /api/v1/folders/:id/files
+
+## Bonus Features Implemented
+
+* Displaying files in the right panel
+* Expand / Collapse folders
+* Search functionality
+* Repository Layer
+* Service Layer
+* Prisma ORM
+* Unit Tests
+* Integration Tests
+* REST API Versioning (`/api/v1`)
+
+## Scalability Considerations
+
+For large datasets:
+
+* Index on `parent_id`
+* Lazy loading children
+* Redis cache
+* Database connection pooling
 
 ## Run Backend
 
@@ -82,26 +114,3 @@ cd wx-frontend
 npm install
 npm run dev
 ```
-
-## Scalability Considerations
-
-For large-scale deployments:
-
-* Database index on `parent_id`
-* Lazy loading child folders
-* Redis caching
-* Database connection pooling
-* Fetch children on demand instead of loading the entire tree
-
-## Screenshot
-
-Add application screenshot here.
-
-## Future Improvements
-
-* File support
-* Unit tests
-* Integration tests
-* E2E tests
-* Drag & Drop support
-* Context menu actions
